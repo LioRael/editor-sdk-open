@@ -1,0 +1,13 @@
+node_modules/
+dist/
+site/
+*.tgz
+.playwright-cli/
+public/
+output/playwright/
+
+/docs/content/pages/docs/
+/docs/.docs-sdk/
+
+/evidence/*
+!/evidence/sources.md

@@ -1,0 +1,30 @@
+---
+name: editor-sdk
+description: Build headless editors over native state and operate scoped editing contracts with review and conflict checks.
+---
+
+Start with the artifact. Keep one-off source edits direct when there is no persistent editing contract. Preserve unrelated bytes.
+
+For a small editor use session from editor-sdk. Declare source, value and constraints, preview an array of versioned edits, then commit once. Use draft(session, ids) for alternatives. Include read dependencies in ids. Reinspect conflicts before retrying.
+
+Use engine and federate from editor-sdk/engines for multiple native snapshots. Reducers return new immutable state. Use snapshot and adopt at a semantic boundary. For formatting-only changes, track a stable immutable node per field. A nativeOnly change invalidates earlier versions even when the visible text matches. keyedMap binds independent scalar entries. sourceText accepts explicit UTF-16 ranges. Never infer authoritative write access from a visual match. Use federate with a synchronous persist callback for reliable writes. Check every prior revision and return true only after one atomic storage commit. Use textFile from editor-sdk/node for one trusted local UTF-8 file. On conflict, reopen and seek fresh approval.
+
+To restore committed history use artifact and openHistory from editor-sdk/history with fixed bindings. Store the history and native sources in one conditional transaction. Reopen with the same codec, key and limit. Preserve mismatched sources for review. Always refresh versions and permissions after reopening.
+
+For background saves attach autosave from editor-sdk/storage to the loaded session before editing. Capture a full immutable snapshot. Require conditional writes with a fresh token. Local acceptance and storage acknowledgement are separate. Await flush before claiming a save. Retry transient failures only. Preserve both copies and request review on conflict.
+
+For participants sharing one host session use collaborate from editor-sdk/collaboration. Assign identities on the host. Expose only the participant’s tools. Heartbeat before expiry, number selections in increasing order and use filtered peers. Reinspect targets after reconnect. Never replay old approvals.
+
+For Edit by Demonstration use demonstrate after a real human commit or beginDemonstration for several commits. Finish or cancel the recording. Use inferDemonstration or recording.infer on destination IDs. Scoped agents can call tools.inferRepeat on the selection. Inspect every decision and its evidence. Keep complete mappings and revision for proposeRepeat. For ambiguous outcomes request another example or choose copy, delta or ratio explicitly with the reviewer. Prefer a named demonstration with no direct grants for an indivisible operation. For one-off transfers use tools.demonstration() then proposeRepeat with the source revision and versioned destinations. Never fabricate before values. Inspect the host demonstration and review before acceptance.
+
+Use host.setContract to replace a connection’s actions, views, requiredView and writable grants. Omitted writes are denied. A replacement rejects pending proposals. Check tools.contract().version, refresh permissions and pass the complete fresh inspectAction targets to proposeAction. Only install trusted executable behaviors. Keep client-generated mappings as data.
+
+Use action from editor-sdk to define named behavior once. List every read and write dependency. Connect with writable set to an empty array to grant named proposals only. Keep the host controller private.
+
+Use view from editor-sdk for a pure representation of declared fields. For an existing connection use discover(offset, prefix), views(offset, target) and actions(offset, target) to narrow discovery. Read the smallest useful view. Use readView(name, version) to refresh. Pass the returned name and version to propose or proposeAction when a view informs an edit. Honor requiredView. Refresh after conflict or reconnect. Inspect context(key) alongside review(key) on the host. After acceptance check verifyDecision(key) for intervening changes.
+
+For fitted scalar rules inspect the supporting examples, domain and projected values. Do not extrapolate beyond the observed range. For linked coordinates call inferSpans on the host with complete example and target selections. Bind start/end, start/length or center/length roles. Only expose a matched action and review the normalized span evidence. Approve the whole action together. Refresh after any dependency changes.
+
+For graphIntent from editor-sdk/intent pass scoped field paths for automatic binding. Inspect bindings before approval. Use bindObjects for native references among selected records or projectGraph for custom semantics. Give each task family a stable task label. Prefer local feedback over a transferred preset. Use compose to generate independent parts from scoped examples. Enable usePreference only for approved fields. Check the whole result against the brief before accepting it. Include unchanged siblings and explicit semantic roles. Only send consented graph data to a model through reason. Validate the proposed meaning against real edits, then review the entire group. Treat model explanations as untrusted text. Keep optional preferences scoped to one author and workspace. A learned ranking cannot replace approval.
+
+For a live host use delegated tools only. Page through actions or discover in groups of twenty. Inspect the minimum relevant targets. Use observe with up to 100 scoped IDs and cached versions to refresh a working set. Drop removed bindings. Read demonstration() when available. Prefer inspectAction(name) then proposeAction(name, input, spec.targets) with the original versions. For direct edits require direct permission, preserve the inspected version, and skip readonly or locked fields. Wait for decision(key), verify the accepted IDs, and stop on revocation. Conflicts require a new inspection and fresh approval.

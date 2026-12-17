@@ -1,0 +1,97 @@
+{
+  "name": "editor-sdk",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "skills/editor-sdk/SKILL.md",
+    "skills/editor-sdk/references",
+    "examples/publishing.ts",
+    "examples/stylesheet.ts",
+    "examples/remote-note.ts",
+    "examples/shared.ts",
+    "examples/history.ts",
+    "examples/report.ts",
+    "examples/relocate.ts",
+    "examples/mcp.mjs",
+    "examples/demonstrate.ts",
+    "examples/infer.ts",
+    "examples/spans.ts",
+    "examples/intent.ts",
+    "examples/transfer.ts",
+    "examples/writing.ts",
+    "examples/briefs.ts",
+    "docs/guide.md"
+  ],
+  "exports": {
+    ".": "./dist/index.js",
+    "./intent": "./dist/intent.js",
+    "./agent": "./dist/agent.js",
+    "./motion": "./dist/motion.js",
+    "./engines": "./dist/engines.js",
+    "./collaboration": "./dist/collaboration.js",
+    "./history": "./dist/history.js",
+    "./storage": "./dist/storage.js",
+    "./node": "./dist/node.js",
+    "./tools": "./dist/tools.js",
+    "./mcp": "./dist/mcp.js"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@solidjs/vite-plugin": "3.0.1",
+    "@solidjs/web": "2.0.3",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@ui-sdk/core": "^0.1.0-beta.25",
+    "@ui-sdk/react": "^0.1.0-beta.25",
+    "@ui-sdk/solid": "0.1.0-beta.25",
+    "@xyflow/react": "^13.1.0",
+    "lucide-react": "^1.91.0",
+    "playwright": "^1.66.0",
+    "prettier": "^3.10.3",
+    "prosemirror-commands": "^1.7.2",
+    "prosemirror-example-setup": "^1.2.4",
+    "prosemirror-history": "^1.5.3",
+    "prosemirror-markdown": "^1.14.1",
+    "prosemirror-state": "^1.4.4",
+    "prosemirror-view": "^1.44.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "solid-js": "2.0.3",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  },
+  "scripts": {
+    "dev": "vite --port 5188 --strictPort",
+    "build": "tsc && tsc -p studio && tsc -p folio && node docs/build.mjs && vite build --outDir site",
+    "test": "tsc && node --experimental-sqlite --test tests/*.test.mjs",
+    "prepare": "tsc",
+    "predev": "npm run build:docs",
+    "test:authoring": "node tests/authoring.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "test:consumer": "node tests/consumer.mjs",
+    "bench": "node tests/perf.mjs && node tests/scale.mjs",
+    "test:motion": "node tests/motion.mjs",
+    "bench:sdk": "tsc && node --expose-gc tests/sdk-bench.mjs && node tests/history-bench.mjs",
+    "verify:sdk": "npm test && npm run test:consumer && npm run bench:sdk",
+    "build:docs": "tsc && node docs/build.mjs"
+  },
+  "peerDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2"
+  },
+  "peerDependenciesMeta": {
+    "@modelcontextprotocol/sdk": {
+      "optional": true
+    }
+  },
+  "workspaces": [
+    "docs"
+  ],
+  "overrides": {
+    "@ui-sdk/core@0.1.0-beta.24": "0.1.0-beta.25"
+  },
+  "license": "MIT"
+}
